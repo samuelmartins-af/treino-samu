@@ -418,7 +418,7 @@ function easyRun(km,st,note){
   var ws=[S("Corrida",km+" km",EZ+" (FC até ~150 bpm)")];
   if(st){ws.push(STRIDES(st));ws.push(STREC)}
   return {kind:"Corrida fácil",t:km+" km fácil"+(st?" + "+st+" strides":""),sh:"peg",pace:EZ,fc:"até ~150 bpm",
-    txt:["Corrida fácil: tens de conseguir falar frases inteiras. Se a FC passar dos 150, abranda, mesmo que o ritmo desça."+(st?" No fim, "+st+" strides soltos.":"")].concat(note?[note]:[]),watch:ws,
+    txt:["Corrida fácil: tens de conseguir falar frases inteiras. Se a FC passar dos 150, abranda ou caminha uns segundos, mesmo que o ritmo desça. Começa os 2 primeiros km a 6:40–6:50/km: arrancar depressa foi o que fez a FC disparar na semana 1."+(st?" No fim, "+st+" strides soltos.":"")].concat(note?[note]:[]),watch:ws,
     prof:[["easy",km*6.6]].concat(st?sp(st):[])};
 }
 function tueRun(w){
@@ -426,7 +426,7 @@ function tueRun(w){
   if(s.t==="vivo"){
     pace="5:00–5:20/km";fc="—";t=s.n+" × "+s.d+" vivo (rec. "+s.r+")";sh="peg";
     ws=[S("Aquecimento","12 min",EZ),S("Intervalos",s.n+" × "+s.d,pace+" (esforço 7/10, sem sprint)"),S("Descanso",s.r,REC),S("Arrefecimento","10 min",COOL)];
-    txt=["Aquecimento: 3 min de mobilidade dinâmica (balanços de perna, passadas com rotação) e 12 min fáceis.","Principal: "+s.n+" × "+s.d+" vivos, com "+s.r+" de trote entre cada.","Arrefecimento: 10 min fáceis."];
+    txt=["Aquecimento: 3 min de mobilidade dinâmica (balanços de perna, passadas com rotação) e 12 min fáceis.","Principal: "+s.n+" × "+s.d+" vivos, com "+s.r+" de trote entre cada. Trotes mesmo lentos (7:00/km ou mais): é para a FC baixar. Não arranques abaixo de 5:00/km, porque as últimas repetições é que se pagam.","Arrefecimento: 10 min fáceis."];
     prof=[["aq",12]];for(k=0;k<s.n;k++){prof.push(["vivo",mins(s.d)]);if(k<s.n-1)prof.push(["rec",mins(s.r)])}prof.push(["cool",10]);
   } else if(s.t==="int"){
     pace=qp(w)+"/km";fc="últimas repetições ~175–185 bpm";t=s.n+" × "+s.d+" a "+qp(w)+" (rec. "+s.r+")";
