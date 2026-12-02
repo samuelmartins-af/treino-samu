@@ -549,8 +549,10 @@ function dayData(i){
   o[2]={rest:"Dia de folga fixo. Se quiseres, 10–15 min de mobilidade de tornozelo, anca e costas altas."};
   // Qui
   o[3]={run:easyRun(THU[i].km,THU[i].st,"Corrida primeiro e musculação a seguir."),str:STR("D",w===14?"Ombros e antebraço, leve (30 min)":"Ombros e antebraço (40–50 min)")};
+  if(w===2){o[3].run=easyRun(4,0,"Só 4 km esta semana, porque a terça (1/12) saiu como esforço máximo. Os primeiros 2 km a 6:40–6:50/km e FC até ~150 bpm. Corrida primeiro e musculação a seguir.");}
   // Sex
   o[4]=w===14?{rest:"Sem pernas nem corrida, para o teste de sábado. Se quiseres, 10–15 min de mobilidade.",note:"Sexta nunca tem corrida."}:{str:STR("C","Pernas e core (45–55 min)"),note:"Sexta é só musculação: sem corrida."};
+  if(w===2)o[4].str.txt.push("Semana a seguir a uma terça muito forte: faz menos 1 série em cada exercício e para longe da falha.");
   if(w!==14&&(w>=7))o[4].str.txt.push("Amanhã é dia de corrida de qualidade ou fácil: se as pernas estiverem pesadas, faz menos 1 série em cada exercício.");
   if(w===1){var mv=o[3].run;mv.txt=mv.txt.slice(0,1);
     o[3]={str:o[3].str,note:"A corrida de quinta passou para sexta."};
