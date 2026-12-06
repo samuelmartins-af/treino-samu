@@ -220,7 +220,7 @@ ul.slots{margin:2px 0 6px;padding-left:18px;font-size:14px}ul.slots li{margin:3p
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="upd" id="upd">Atualizado a 2 dez 2026, 17:36</div>
+    <div class="upd" id="upd">Atualizado a 6 dez 2026, 18:40</div>
     <div class="eyebrow">23 nov 2026 → 1 mar 2027</div>
     <h1>Forma física e VO2 máx</h1>
     <p id="sub"></p>
@@ -554,8 +554,9 @@ function dayData(i){
   if(w===2){o[3].run=easyRun(4,0,"Só 4 km esta semana, porque a terça (1/12) saiu como esforço máximo. Os primeiros 2 km a 6:40–6:50/km e FC até ~150 bpm. Corrida primeiro e musculação a seguir.");}
   // Sex
   o[4]=w===14?{rest:"Sem pernas nem corrida, para o teste de sábado. Se quiseres, 10–15 min de mobilidade.",note:"Sexta nunca tem corrida."}:{str:STR("C","Pernas e core (45–55 min)"),note:"Sexta é só musculação: sem corrida."};
+  if(w>=3&&w<=7)o[4]={rest:"Sem pernas nas próximas 5 semanas, a pedido teu. Dia livre: se quiseres, 10–15 min de mobilidade ou o Bloco de prevenção A.",prev:"A",opt:true,note:"Sexta nunca tem corrida."};
   if(w===2)o[4].str.txt.push("Semana a seguir a uma terça muito forte: faz menos 1 série em cada exercício e para longe da falha.");
-  if(w!==14&&(w>=7))o[4].str.txt.push("Amanhã é dia de corrida de qualidade ou fácil: se as pernas estiverem pesadas, faz menos 1 série em cada exercício.");
+  if(w!==14&&(w>=7)&&o[4].str)o[4].str.txt.push("Amanhã é dia de corrida de qualidade ou fácil: se as pernas estiverem pesadas, faz menos 1 série em cada exercício.");
   if(w===1){var mv=o[3].run;mv.txt=mv.txt.slice(0,1);
     o[3]={str:o[3].str,note:"A corrida de quinta passou para sexta."};
     o[3].str.txt.push("Hoje só a musculação de ombros e antebraço.");
@@ -739,7 +740,7 @@ function renderTab(){
   } else if(tab=="forca"){
     h='<div class="grid3">'+["A","B","C","D"].map(function(k){return'<div><div class="tag" style="color:var(--str-ink)">'+FORCA[k].n+' <small style="font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)">· '+FORCA[k].tag+'</small></div><div style="margin:4px 0 -4px">'+bodyMap(groupsOf(FORCA[k]),130)+'</div>'+slotsText(FORCA[k])+'</div>'}).join("")+'</div>'+
     '<h3 style="margin:22px 0 4px">Todos os exercícios</h3><p class="sub" style="margin:0 0 4px">Marca «Evitar» nos que não gostas: deixam de aparecer no plano e a rotação salta-os.</p>'+libHtml()+
-    '<p class="note"><b>Semana:</b> segunda peito e tríceps, terça costas e bíceps, quinta ombros e antebraço, sexta pernas e core. Só há um treino de pernas por semana, porque a corrida já as treina. Com no máximo 36 kg na barra e halteres de 10 kg, compensa com mais repetições, descida lenta de 3–4 s, pausas e trabalho unilateral. Quando fizeres todas as séries no topo da gama com 2 de reserva, sobe o mínimo que as anilhas permitirem.</p>';
+    '<p class="note"><b>Semana:</b> segunda peito e tríceps, terça costas e bíceps, quinta ombros e antebraço, sexta pernas e core (suspensa nas semanas 3 a 7, a teu pedido). Só há um treino de pernas por semana, porque a corrida já as treina. Com no máximo 36 kg na barra e halteres de 10 kg, compensa com mais repetições, descida lenta de 3–4 s, pausas e trabalho unilateral. Quando fizeres todas as séries no topo da gama com 2 de reserva, sobe o mínimo que as anilhas permitirem.</p>';
   } else if(tab=="prev"){
     h='<div class="grid3">'+["A","B"].map(function(k){return'<div><div class="tag" style="color:var(--prev-ink)">'+PREV[k].n+'</div><p class="sub" style="margin:0 0 6px">'+PREV[k].tag+'</p>'+list(PREV[k])+'</div>'}).join("")+'</div>'+
     '<p class="note">Esforço moderado (6–7/10), a respirar normalmente. Move devagar até sentires esticar, sem dor, e respira.</p>';
