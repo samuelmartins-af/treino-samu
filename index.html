@@ -220,7 +220,7 @@ ul.slots{margin:2px 0 6px;padding-left:18px;font-size:14px}ul.slots li{margin:3p
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="upd" id="upd">Atualizado a 6 dez 2026, 18:40</div>
+    <div class="upd" id="upd">Atualizado a 9 dez 2026, 08:30</div>
     <div class="eyebrow">23 nov 2026 → 1 mar 2027</div>
     <h1>Forma física e VO2 máx</h1>
     <p id="sub"></p>
@@ -423,8 +423,8 @@ function easyRun(km,st,note){
     txt:["Corrida fácil: tens de conseguir falar frases inteiras. Se a FC passar dos 150, abranda ou caminha uns segundos, mesmo que o ritmo desça. Começa os 2 primeiros km a 6:40–6:50/km: arrancar depressa foi o que fez a FC disparar na semana 1."+(st?" No fim, "+st+" strides soltos.":"")].concat(note?[note]:[]),watch:ws,
     prof:[["easy",km*6.6]].concat(st?sp(st):[])};
 }
-function tueRun(w){
-  var s=TUE[w-1],ws,t,pace,fc,txt,sh="vap",kind="Intervalos",prof=[],k;
+function tueRun(w,ov){
+  var s=ov||TUE[w-1],ws,t,pace,fc,txt,sh="vap",kind="Intervalos",prof=[],k;
   if(s.t==="vivo"){
     pace="5:00–5:20/km";fc="—";t=s.n+" × "+s.d+" vivo (rec. "+s.r+")";sh="peg";
     ws=[S("Aquecimento","12 min",EZ),S("Intervalos",s.n+" × "+s.d,pace+" (esforço 7/10, sem sprint)"),S("Descanso",s.r,REC),S("Arrefecimento","10 min",COOL)];
@@ -551,6 +551,7 @@ function dayData(i){
   o[2]={rest:"Dia de folga fixo. Se quiseres, 10–15 min de mobilidade de tornozelo, anca e costas altas."};
   // Qui
   o[3]={run:easyRun(THU[i].km,THU[i].st,"Corrida primeiro e musculação a seguir."),str:STR("D",w===14?"Ombros e antebraço, leve (30 min)":"Ombros e antebraço (40–50 min)")};
+  if(w===3){o[3].run=tueRun(3,{t:"int",n:4,d:"3 min",r:"2 min"});o[3].run.txt.push("Intervalos a sério, pedidos por ti, no lugar da corrida fácil. Faz a corrida primeiro e os ombros a seguir.");o[3].note="Quinta com intervalos, só esta semana.";}
   if(w===2){o[3].run=easyRun(4,0,"Só 4 km esta semana, porque a terça (1/12) saiu como esforço máximo. Os primeiros 2 km a 6:40–6:50/km e FC até ~150 bpm. Corrida primeiro e musculação a seguir.");}
   // Sex
   o[4]=w===14?{rest:"Sem pernas nem corrida, para o teste de sábado. Se quiseres, 10–15 min de mobilidade.",note:"Sexta nunca tem corrida."}:{str:STR("C","Pernas e core (45–55 min)"),note:"Sexta é só musculação: sem corrida."};
